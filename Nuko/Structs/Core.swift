@@ -12,7 +12,6 @@ nonisolated struct Core: Codable, Sendable, Identifiable {
     var name: String? = nil
     var creatorId: String? = nil
     var createdAt: Date? = nil
-    var users: [User]? = nil
 }
 
 nonisolated struct CoreUser: Codable, Sendable {
@@ -20,12 +19,4 @@ nonisolated struct CoreUser: Codable, Sendable {
     let coreId: String?
     let userId: String?
     let roleId: String?
-}
-
-nonisolated struct CoreInformation: Codable, Sendable {
-    let id: String
-    let name: String
-    let creatorId: String?
-    let createdAt: Date?
-    let users: [User]
 }

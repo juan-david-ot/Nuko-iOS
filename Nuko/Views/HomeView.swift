@@ -16,14 +16,16 @@ struct HomeView: View {
     
     @State private var selectedTab: HomeTab = HomeTab.resume
     @State private var core: Core?
+    @State private var coreUsers: [User] = []
     @State private var isLoading = false
     @State private var inviteLink: String?
     @State private var inviteError: String?
     @State private var isInviteModalOpen = false
     
-    private func loadCoreInformation() async {
+    private func loadCoreData() async {
         guard let coreId = coresEnvironment.core else {
             core = nil
+            coreUsers = []
             return
         }
         
@@ -31,9 +33,14 @@ struct HomeView: View {
         defer { isLoading = false }
         
         do {
-            core = try await CoreService.getUserCoreInformationById(coreId)
+            async let coreRequest = CoreService.getCoreById(coreId)
+            async let usersRequest = CoreService.getCoreUsersById(coreId)
+            let (loadedCore, loadedUsers) = try await (coreRequest, usersRequest)
+            core = loadedCore
+            coreUsers = loadedUsers
         } catch {
             core = nil
+            coreUsers = []
             print(error)
         }
     }
@@ -88,7 +95,7 @@ struct HomeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarTitleAlignment(.leading)
             .task(id: coresEnvironment.core) {
-                await loadCoreInformation()
+                await loadCoreData()
             }
             .sheet(isPresented: $isInviteModalOpen) {
                 InviteLinkSheet(inviteLink: inviteLink, error: inviteError)
@@ -171,7 +178,7 @@ struct HomeView: View {
                         
                         ScrollView {
                             VStack(spacing: 0) {
-                                ForEach(core.users ?? [], id: \.id) { member in
+                                ForEach(coreUsers, id: \.id) { member in
                                     HStack(spacing: 10) {
                                         AsyncImage(url: URL(string: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg")) { phase in
                                             if case .success(let image) = phase {

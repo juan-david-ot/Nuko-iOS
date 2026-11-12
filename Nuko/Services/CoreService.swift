@@ -41,7 +41,7 @@ enum CoreService {
         return try await decode([Core].self, from: request)
     }
     
-    static func getUserCoreById(_ coreId: String) async throws -> Core {
+    static func getCoreById(_ coreId: String) async throws -> Core {
         let request = AF.shared
             .request("\(AF.baseURL)/cores/\(coreId)", method: .get)
             .validate()
@@ -49,12 +49,12 @@ enum CoreService {
         return try await decode(Core.self, from: request)
     }
     
-    static func getUserCoreInformationById(_ coreId: String) async throws -> Core {
+    static func getCoreUsersById(_ coreId: String) async throws -> [User] {
         let request = AF.shared
-            .request("\(AF.baseURL)/cores/\(coreId)/information", method: .get)
+            .request("\(AF.baseURL)/cores/\(coreId)/users", method: .get)
             .validate()
         
-        return try await decode(Core.self, from: request)
+        return try await decode([User].self, from: request)
     }
     
     static func createCore(_ core: Core) async throws -> CreateCoreResponse {
