@@ -23,7 +23,7 @@ struct HomeView: View {
     @State private var isInviteModalOpen = false
     
     private func loadCoreData() async {
-        guard let coreId = coresEnvironment.core else {
+        guard let coreId = coresEnvironment.coreId else {
             core = nil
             coreUsers = []
             return
@@ -46,7 +46,7 @@ struct HomeView: View {
     }
     
     private func createInvitation() async {
-        guard let coreId = coresEnvironment.core else { return }
+        guard let coreId = coresEnvironment.coreId else { return }
         
         do {
             inviteLink = try await CoreService.createInvitationToCore(coreId)
@@ -58,13 +58,13 @@ struct HomeView: View {
     }
     
     private func leaveCore() async {
-        guard let coreId = coresEnvironment.core else { return }
+        guard let coreId = coresEnvironment.coreId else { return }
         
         do {
             let response = try await CoreService.leaveCore(coreId)
             print(response)
             await coresEnvironment.refreshCores()
-            coresEnvironment.core = nil
+            coresEnvironment.coreId = nil
         }
         catch {
             print(error)
@@ -94,7 +94,7 @@ struct HomeView: View {
             .navigationTitle("Home")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarTitleAlignment(.leading)
-            .task(id: coresEnvironment.core) {
+            .task(id: coresEnvironment.coreId) {
                 await loadCoreData()
             }
             .sheet(isPresented: $isInviteModalOpen) {

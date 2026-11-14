@@ -55,13 +55,13 @@ struct CoreMenuPopover: View {
                             VStack(alignment: .leading, spacing: 0) {
                                 ForEach(coresEnvironment.cores) { core in
                                     Button {
-                                        coresEnvironment.core = coresEnvironment.core == core.id ? nil : core.id
+                                        coresEnvironment.coreId = coresEnvironment.coreId == core.id ? nil : core.id
                                         isOpen = false
                                     } label: {
                                         HStack {
                                             Text(core.name ?? "Núcleo")
                                             Spacer()
-                                            if coresEnvironment.core == core.id {
+                                            if coresEnvironment.coreId == core.id {
                                                 Image(systemName: "checkmark.circle.fill")
                                             }
                                         }

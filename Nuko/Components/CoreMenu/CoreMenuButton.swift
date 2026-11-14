@@ -46,7 +46,7 @@ struct CoreMenuButton: View {
 //            if coresEnvironment.cores.isEmpty {
 //                Text("Aún no tienes ningún núcleo...")
 //            } else {
-//                Picker("Escoge un Núcleo", selection: $coresEnvironment.core) {
+//                Picker("Escoge un Núcleo", selection: $coresEnvironment.coreId) {
 //                    ForEach(coresEnvironment.cores) { core in
 //                        Text(core.name ?? "Núcleo").tag(Optional(core.id))
 //                    }

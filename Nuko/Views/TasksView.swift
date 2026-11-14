@@ -14,7 +14,7 @@ struct TasksView: View {
     @State private var isLoading = false
 
     private func loadTaskLists() async {
-        guard let coreId = coresEnvironment.core else {
+        guard let coreId = coresEnvironment.coreId else {
             taskLists = []
             isLoading = false
             return
@@ -91,7 +91,7 @@ struct TasksView: View {
                     .foregroundStyle(.black)
                 }
             }
-            .task(id: coresEnvironment.core) {
+            .task(id: coresEnvironment.coreId) {
                 await loadTaskLists()
             }
         }

@@ -30,7 +30,7 @@ struct CreateCoreSheet: View {
         do {
             let response = try await CoreService.createCore(Core(name: name))
             await coresEnvironment.refreshCores()
-            coresEnvironment.core = response.newCore.id
+            coresEnvironment.coreId = response.newCore.id
             errorMessage = nil
             dismiss()
         } catch {
